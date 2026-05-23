@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makaton Translator — Interactive Sign Language Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="nav-header">
+        <div class="nav-header-container">
+            <h1><a href="index.html"><span class="mono">MAKATON TRANSLATOR</span></a></h1>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-header-nav" id="navMenu">
+                <a href="#translator" class="active">Translator</a>
+                <span class="nav-separator">|</span>
+                <a href="#dictionary">Dictionary</a>
+                <span class="nav-separator">|</span>
+                <a href="#about">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="page-container translator-container" id="translator">
+        
+        <!-- Header Section -->
+        <div style="margin-bottom: var(--spacing-xl);">
+            <p class="subheading" style="color: var(--color-primary); margin-bottom: var(--spacing-xs);">SYS.TRANSLATOR.v1.0</p>
+            <h2 style="font-size: var(--font-size-3xl); margin-bottom: var(--spacing-xs);">Interactive Communication Assistant</h2>
+            <p class="lead" style="color: var(--color-text-muted);">
+                Input everyday phrases or terms in UK English and view the corresponding Makaton signs and symbols.
+            </p>
+        </div>
+
+        <!-- Translator Input Section -->
+        <div class="search-card">
+            <div class="search-label">Input Word or Phrase</div>
+            <form id="translateForm" onsubmit="return false;">
+                <div class="search-input-group">
+                    <input type="text" id="phraseInput" placeholder="e.g. feeling better, hello, thank you..." autocomplete="off">
+                    <button type="submit" class="btn btn-primary" id="translateBtn">Translate</button>
+                </div>
+            </form>
+            <div class="suggestions-box">
+                <span style="font-family: 'Inter', sans-serif; font-size: var(--font-size-xs); color: var(--color-text-muted); margin-right: var(--spacing-xs);">Suggestions:</span>
+                <button class="suggestion-tag" onclick="useSuggestion('feeling better')">feeling better</button>
+                <button class="suggestion-tag" onclick="useSuggestion('good morning')">good morning</button>
+                <button class="suggestion-tag" onclick="useSuggestion('thank you')">thank you</button>
+                <button class="suggestion-tag" onclick="useSuggestion('yes please')">yes please</button>
+                <button class="suggestion-tag" onclick="useSuggestion('no thank you')">no thank you</button>
+                <button class="suggestion-tag" onclick="useSuggestion('help')">help</button>
+            </div>
+        </div>
+
+        <!-- Sequential Playback Controls (Hidden by default, shown when results have >1 word) -->
+        <div class="playback-card" id="playbackCard" style="display: none;">
+            <div class="playback-timeline" id="playbackTimeline">
+                <!-- Statically injected step markers -->
+            </div>
+            <div class="playback-controls">
+                <button class="btn btn-secondary btn-small" id="prevBtn" onclick="prevStep()">Prev</button>
+                <button class="btn btn-primary btn-small" id="playBtn" onclick="togglePlay()">Play</button>
+                <button class="btn btn-secondary btn-small" id="nextBtn" onclick="nextStep()">Next</button>
+            </div>
+            <div class="playback-speed">
+                <label for="speedRange">Playback Interval:</label>
+                <input type="range" id="speedRange" min="1000" max="4000" step="500" value="2000" onchange="updateSpeed()">
+                <span id="speedLabel">2s</span>
+            </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="results-grid" id="resultsGrid">
+            <!-- Dynamically injected results -->
+            <div class="info-box" style="text-align: center; border-color: var(--color-border-dark);">
+                <p>Please enter a word or phrase above, or browse the dictionary below to begin.</p>
+            </div>
+        </div>
+
+        <!-- Dictionary Explorer -->
+        <div class="dictionary-section" id="dictionary">
+            <div class="dictionary-header">
+                <p class="subheading" style="color: var(--color-secondary); margin-bottom: var(--spacing-xs);">SYS.DICTIONARY.v1.0</p>
+                <h2 style="font-size: var(--font-size-2xl);">Vocabulary Directory</h2>
+                <p style="color: var(--color-text-muted);">Explore the vocabulary terms supported by this translator system.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class="tab-buttons">
+                    <button class="tab-button active" onclick="switchCategory(event, 'all')">All Words</button>
+                    <button class="tab-button" onclick="switchCategory(event, 'Greetings')">Greetings</button>
+                    <button class="tab-button" onclick="switchCategory(event, 'Everyday')">Everyday</button>
+                    <button class="tab-button" onclick="switchCategory(event, 'Feelings')">Feelings</button>
+                </div>
+            </div>
+
+            <!-- Dictionary Grid items -->
+            <div class="dictionary-grid" id="dictionaryGrid">
+                <!-- Dynamically populated from JS -->
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div class="card" style="margin-top: var(--spacing-3xl);" id="about">
+            <p class="subheading" style="color: var(--color-primary); margin-bottom: var(--spacing-xs);">SYS.INFO.v1.0</p>
+            <h2 style="font-size: var(--font-size-2xl); margin-bottom: var(--spacing-md);">About Makaton</h2>
+            <div class="content-columns">
+                <div class="text-block">
+                    <p style="margin-bottom: var(--spacing-md);">
+                        Makaton is a unique communication programme that utilises signs, symbols, and spoken words to help people express themselves. It is designed to act as a supportive framework for speech, assisting both children and adults with learning difficulties, speech impediments, or language development challenges.
+                    </p>
+                    <p>
+                        Unlike British Sign Language (BSL), which is an independent, complete language with its own complex grammar, Makaton signs are performed in the exact same order as spoken English words. This makes it an intuitive tool to reinforce vocal language.
+                    </p>
+                </div>
+                <div class="info-box info-box-success" style="height: fit-content; margin-top: 0; border-width: 2px;">
+                    <h3 style="font-size: var(--font-size-base); margin-bottom: var(--spacing-sm);">System Guidelines</h3>
+                    <ul style="padding-left: var(--spacing-md); font-size: var(--font-size-sm); line-height: 1.6;">
+                        <li style="margin-bottom: var(--spacing-xs);">Select or enter everyday phrases to see the key terms broken down.</li>
+                        <li style="margin-bottom: var(--spacing-xs);">View the left panel of each result card for the graphical symbol.</li>
+                        <li style="margin-bottom: var(--spacing-xs);">View the right panel of each card to see the animated hand gesture.</li>
+                        <li>Use the sequence controller to run step-by-step playback of multi-word translations.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ARCHITOOLS // MAKATON SIGN TRANSLATOR // VERSION 1.0</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="app.js"></script>
+    <script>
+        // Global helper references (must link to module methods)
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('navMenu');
+            const hamburger = document.querySelector('.hamburger');
+
+            if (navMenu && hamburger && !navMenu.contains(event.target) && !hamburger.contains(event.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Expose to window for inline onclick attributes
+        window.toggleMenu = toggleMenu;
+    </script>
+</body>
+</html>

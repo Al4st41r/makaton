@@ -1,0 +1,459 @@
+/* Makaton Translator Style Overrides */
+
+@import url('ao-styles.css');
+
+/* Custom page spacing and styling in line with AO flat aesthetic */
+.translator-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-md);
+    scroll-margin-top: 80px;
+}
+
+/* Translator Search/Input Card */
+.search-card {
+    background: var(--color-white);
+    border: 2px solid var(--color-black);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    transition: transform 0.2s ease;
+}
+
+.search-card:hover {
+    transform: translateY(-2px);
+}
+
+.search-label {
+    font-family: 'Barlow', sans-serif;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.search-input-group {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.search-input-group input {
+    flex: 1;
+    font-family: 'Inter', sans-serif;
+    font-size: var(--font-size-lg);
+    padding: var(--spacing-md);
+    border: 2px solid var(--color-black);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input-group input:focus {
+    border-color: var(--color-primary);
+}
+
+.search-input-group button {
+    padding: 0 var(--spacing-xl);
+    font-size: var(--font-size-base);
+}
+
+/* Suggestion tags */
+.suggestions-box {
+    margin-top: var(--spacing-md);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    align-items: center;
+}
+
+.suggestion-tag {
+    background: none;
+    border: 1px solid var(--color-border-dark);
+    font-family: 'Inter', sans-serif;
+    font-size: var(--font-size-xs);
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.suggestion-tag:hover {
+    background: var(--color-black);
+    color: var(--color-white);
+}
+
+/* Sequential Playback Controls Card */
+.playback-card {
+    background: var(--color-white);
+    border: 2px solid var(--color-black);
+    padding: var(--spacing-md) var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.playback-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.playback-timeline {
+    display: flex;
+    gap: var(--spacing-xs);
+    align-items: center;
+}
+
+.timeline-step {
+    font-family: 'Inter', sans-serif;
+    font-size: var(--font-size-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.timeline-step.active {
+    background: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+    font-weight: 700;
+}
+
+.playback-speed {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-family: 'Inter', sans-serif;
+    font-size: var(--font-size-xs);
+}
+
+.playback-speed input {
+    cursor: pointer;
+}
+
+/* Output Cards Grid */
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+}
+
+/* Individual Translation Card */
+.translation-card {
+    background: var(--color-white);
+    border: 2px solid var(--color-black);
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    transition: border-color 0.3s;
+    scroll-margin-top: 100px;
+}
+
+.translation-card.active-play {
+    border-color: var(--color-primary);
+    background: #F4FAF5;
+}
+
+.translation-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-black);
+    padding-bottom: var(--spacing-xs);
+}
+
+.translation-word {
+    font-family: 'Barlow', sans-serif;
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-black);
+}
+
+.translation-category {
+    font-family: 'Inter', sans-serif;
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--color-secondary);
+    color: var(--color-white);
+    padding: 2px var(--spacing-sm);
+}
+
+/* Double Panel Visual Panel Layout */
+.translation-visuals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+}
+
+.visual-panel {
+    border: 1px solid var(--color-black);
+    padding: var(--spacing-md);
+    background: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    aspect-ratio: 1;
+}
+
+.visual-panel-title {
+    position: absolute;
+    top: var(--spacing-xs);
+    left: var(--spacing-xs);
+    font-family: 'Barlow', sans-serif;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+}
+
+.makaton-symbol-svg,
+.makaton-sign-svg {
+    width: 80%;
+    height: 80%;
+    display: block;
+}
+
+/* Textual description */
+.translation-description {
+    font-family: 'Inter', sans-serif;
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--color-black);
+    border-left: 4px solid var(--color-primary);
+    padding-left: var(--spacing-md);
+}
+
+/* Dictionary Explorer Section */
+.dictionary-section {
+    border-top: 4px solid var(--color-black);
+    padding-top: var(--spacing-2xl);
+    margin-top: var(--spacing-3xl);
+}
+
+.dictionary-header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.tabs-container {
+    margin-bottom: var(--spacing-lg);
+}
+
+.dictionary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.dictionary-item-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-black);
+    padding: var(--spacing-md);
+    text-align: center;
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: var(--font-size-base);
+    text-transform: capitalize;
+    transition: all 0.2s;
+}
+
+.dictionary-item-card:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* CSS ANIMATIONS FOR SVGs */
+
+/* Waving Hand (hello) */
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+}
+.animate-wave {
+    animation: wave 1.2s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* Please / Chest Stroke (please) */
+@keyframes chest-stroke {
+    0% { transform: translateY(-8px); opacity: 0.8; }
+    50% { transform: translateY(8px); opacity: 1; }
+    100% { transform: translateY(-8px); opacity: 0.8; }
+}
+.animate-chest-stroke {
+    animation: chest-stroke 1.8s ease-in-out infinite;
+}
+
+/* Slide Down Arrow symbol */
+@keyframes slide-down-arrow {
+    0% { transform: translateY(-5px); opacity: 0.3; }
+    50% { transform: translateY(3px); opacity: 1; }
+    100% { transform: translateY(-5px); opacity: 0.3; }
+}
+.animate-slide-down-arrow {
+    animation: slide-down-arrow 1.5s ease-in-out infinite;
+}
+
+/* Thank You / Chin to Forward */
+@keyframes chin-forward {
+    0% { transform: translate(-4px, -4px); opacity: 0.7; }
+    50% { transform: translate(8px, 8px); opacity: 1; }
+    100% { transform: translate(-4px, -4px); opacity: 0.7; }
+}
+.animate-chin-to-forward {
+    animation: chin-forward 1.8s ease-in-out infinite;
+}
+
+/* Slide Right Arrow symbol */
+@keyframes slide-right-arrow {
+    0% { transform: translateX(-5px); opacity: 0.3; }
+    50% { transform: translateX(3px); opacity: 1; }
+    100% { transform: translateX(-5px); opacity: 0.3; }
+}
+.animate-slide-right-arrow {
+    animation: slide-right-arrow 1.5s ease-in-out infinite;
+}
+
+/* Feeling / Chest Brush Up */
+@keyframes brush {
+    0% { transform: translateY(10px); opacity: 0.8; }
+    50% { transform: translateY(-10px); opacity: 1; }
+    100% { transform: translateY(10px); opacity: 0.8; }
+}
+.animate-chest-brush-up {
+    animation: brush 1.8s ease-in-out infinite;
+}
+
+/* Slide Up Arrow symbol */
+@keyframes slide-up-arrow {
+    0% { transform: translateY(5px); opacity: 0.3; }
+    50% { transform: translateY(-3px); opacity: 1; }
+    100% { transform: translateY(5px); opacity: 0.3; }
+}
+.animate-slide-up-arrow {
+    animation: slide-up-arrow 1.5s ease-in-out infinite;
+}
+
+/* Thumbs Up Rise (better) */
+@keyframes rise {
+    0% { transform: translateY(6px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(6px); }
+}
+.animate-thumbs-up-rise {
+    animation: rise 1.6s ease-in-out infinite;
+}
+
+/* Clapping Left Hand (happy) */
+@keyframes clap-l {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(8px, -2px) rotate(5deg); }
+}
+.animate-clap-left {
+    animation: clap-l 1s ease-in-out infinite;
+    transform-origin: bottom left;
+}
+
+/* Clapping Right Hand (happy) */
+@keyframes clap-r {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-8px, -2px) rotate(-5deg); }
+}
+.animate-clap-right {
+    animation: clap-r 1s ease-in-out infinite;
+    transform-origin: bottom right;
+}
+
+/* Sad hand slide down (sad) */
+@keyframes sad-down {
+    0% { transform: translateY(-12px); opacity: 0.2; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(12px); opacity: 0.2; }
+}
+.animate-sad-hand-down {
+    animation: sad-down 2.2s ease-in-out infinite;
+}
+
+/* Nod Fist (yes) */
+@keyframes nod {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg) translateY(2px); }
+    75% { transform: rotate(10deg) translateY(-2px); }
+}
+.animate-nod-fist {
+    animation: nod 1s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* No Snap / Fingers Snap (no) */
+@keyframes fingers-snap {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(10px) scaleY(0.7); }
+}
+.animate-fingers-snap {
+    animation: fingers-snap 0.8s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* Tap Top Fist (more) */
+@keyframes tap {
+    0%, 100% { transform: translateY(-6px); }
+    50% { transform: translateY(4px); }
+}
+.animate-tap-top {
+    animation: tap 1s ease-in-out infinite;
+}
+
+/* Support Lift (help) */
+@keyframes support-lift {
+    0%, 100% { transform: translateY(4px); }
+    50% { transform: translateY(-6px); }
+}
+.animate-support-lift {
+    animation: support-lift 1.6s ease-in-out infinite;
+}
+
+/* Morning Sweep Arc (good morning) */
+@keyframes sweep {
+    0% { transform: translate(-8px, 6px) rotate(-5deg); }
+    50% { transform: translate(8px, -6px) rotate(5deg); }
+    100% { transform: translate(-8px, 6px) rotate(-5deg); }
+}
+.animate-morning-sweep {
+    animation: sweep 2.2s ease-in-out infinite;
+}
+
+/* Pulse arrows/details */
+@keyframes pulse-slow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+.animate-pulse-slow {
+    animation: pulse-slow 2s infinite ease-in-out;
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+    .translation-visuals {
+        grid-template-columns: 1fr;
+    }
+    
+    .playback-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
