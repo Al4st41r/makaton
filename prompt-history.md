@@ -16,3 +16,10 @@
 
 ### Prompt 5
 > update your md file fir this project and update the readme
+
+### Prompt 6
+> /commit and make it a public repo
+
+### Prompt 7
+> after your last update the page nolonger works
+

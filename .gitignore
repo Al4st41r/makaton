@@ -7,3 +7,6 @@ node_modules/
 .env.development
 .env.test
 .env.production
+
+# Local tooling config (symlinks to external config)
+.antigravitycli/
