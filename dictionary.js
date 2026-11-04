@@ -505,6 +505,7 @@ export const dictionary = {
           <path d="M85 50 C85 40 75 35 68 45 L58 55 L72 65 Z" fill="#E3B69F" stroke="black" stroke-width="3" stroke-linejoin="round"/>
         </g>
       </svg>
+    `
   },
   "love": {
     word: "love",
